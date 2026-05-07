@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SensorLogRecord",
+  "description": "Schema for a single raw sensor log event ingested from autonomous vehicle sensors",
+  "type": "object",
+  "required": ["sensor_id", "timestamp", "event_type", "x", "y"],
+  "properties": {
+    "sensor_id": {
+      "type": "string",
+      "description": "Unique sensor identifier",
+      "pattern": "^sensor_[0-9]{3}$",
+      "examples": ["sensor_001", "sensor_042"]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp of the sensor event"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "proximity_alert",
+        "velocity_change",
+        "lane_crossing",
+        "object_approach",
+        "stop_event",
+        "acceleration"
+      ],
+      "description": "Type of sensor event detected"
+    },
+    "x": {
+      "type": "number",
+      "description": "X coordinate in sensor reference frame (meters)"
+    },
+    "y": {
+      "type": "number",
+      "description": "Y coordinate in sensor reference frame (meters)"
+    },
+    "z": {
+      "type": ["number", "null"],
+      "description": "Z coordinate (height, meters) — null if 2D sensor"
+    },
+    "velocity": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Object velocity in m/s at time of event"
+    },
+    "confidence_raw": {
+      "type": ["number", "null"],
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Raw sensor detection confidence score [0, 1]"
+    },
+    "metadata": {
+      "type": ["object", "null"],
+      "description": "Optional arbitrary metadata from the sensor system"
+    }
+  },
+  "additionalProperties": false
+}

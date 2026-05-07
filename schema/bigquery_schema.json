@@ -1,0 +1,40 @@
+{
+  "annotation_metrics": [
+    {"name": "run_id",                   "type": "STRING",    "mode": "REQUIRED",   "description": "Unique annotation run identifier"},
+    {"name": "ingestion_run_id",         "type": "STRING",    "mode": "NULLABLE",   "description": "Parent ingestion run_id"},
+    {"name": "model_name",               "type": "STRING",    "mode": "NULLABLE",   "description": "ML model used for labeling"},
+    {"name": "total_records",            "type": "INTEGER",   "mode": "NULLABLE",   "description": "Total records processed in this run"},
+    {"name": "auto_labeled",             "type": "INTEGER",   "mode": "NULLABLE",   "description": "Records auto-labeled above confidence threshold"},
+    {"name": "human_review",             "type": "INTEGER",   "mode": "NULLABLE",   "description": "Records flagged for human review"},
+    {"name": "human_review_rate",        "type": "FLOAT",     "mode": "NULLABLE",   "description": "Fraction of records requiring human review"},
+    {"name": "mean_confidence",          "type": "FLOAT",     "mode": "NULLABLE",   "description": "Mean annotation confidence across all records"},
+    {"name": "p10_confidence",           "type": "FLOAT",     "mode": "NULLABLE",   "description": "10th percentile confidence (tail quality signal)"},
+    {"name": "p90_confidence",           "type": "FLOAT",     "mode": "NULLABLE",   "description": "90th percentile confidence"},
+    {"name": "label_distribution_json",  "type": "STRING",    "mode": "NULLABLE",   "description": "JSON-serialised label count distribution"},
+    {"name": "started_at",               "type": "TIMESTAMP", "mode": "NULLABLE",   "description": "Annotation run start timestamp"},
+    {"name": "completed_at",             "type": "TIMESTAMP", "mode": "NULLABLE",   "description": "Annotation run completion timestamp"},
+    {"name": "duration_seconds",         "type": "FLOAT",     "mode": "NULLABLE",   "description": "Run wall-clock duration in seconds"},
+    {"name": "recorded_at",              "type": "TIMESTAMP", "mode": "REQUIRED",   "description": "Metric write timestamp (partition field)"}
+  ],
+  "annotation_sla_log": [
+    {"name": "run_id",       "type": "STRING",    "mode": "REQUIRED",  "description": "Annotation run identifier"},
+    {"name": "sla_check",    "type": "STRING",    "mode": "NULLABLE",  "description": "Name of the SLA check performed"},
+    {"name": "threshold",    "type": "FLOAT",     "mode": "NULLABLE",  "description": "SLA threshold value"},
+    {"name": "actual_value", "type": "FLOAT",     "mode": "NULLABLE",  "description": "Actual observed value"},
+    {"name": "passed",       "type": "BOOLEAN",   "mode": "NULLABLE",  "description": "Whether the SLA check passed"},
+    {"name": "checked_at",   "type": "TIMESTAMP", "mode": "REQUIRED",  "description": "SLA evaluation timestamp (partition field)"}
+  ],
+  "model_regression_analysis": [
+    {"name": "analysis_id",              "type": "STRING",    "mode": "REQUIRED",  "description": "Unique regression analysis identifier"},
+    {"name": "current_run_id",           "type": "STRING",    "mode": "NULLABLE",  "description": "Run being evaluated"},
+    {"name": "baseline_run_id",          "type": "STRING",    "mode": "NULLABLE",  "description": "Baseline run for comparison"},
+    {"name": "metric_name",              "type": "STRING",    "mode": "NULLABLE",  "description": "Metric being compared"},
+    {"name": "baseline_value",           "type": "FLOAT",     "mode": "NULLABLE",  "description": "Baseline metric value"},
+    {"name": "current_value",            "type": "FLOAT",     "mode": "NULLABLE",  "description": "Current metric value"},
+    {"name": "delta",                    "type": "FLOAT",     "mode": "NULLABLE",  "description": "Absolute difference (current - baseline)"},
+    {"name": "pct_change",               "type": "FLOAT",     "mode": "NULLABLE",  "description": "Percentage change relative to baseline"},
+    {"name": "is_regression",            "type": "BOOLEAN",   "mode": "NULLABLE",  "description": "True if metric degraded beyond threshold"},
+    {"name": "regression_threshold_pct", "type": "FLOAT",     "mode": "NULLABLE",  "description": "Threshold used to classify regression"},
+    {"name": "analyzed_at",              "type": "TIMESTAMP", "mode": "REQUIRED",  "description": "Analysis timestamp (partition field)"}
+  ]
+}

@@ -1,0 +1,53 @@
+gcp:
+  project_id: "${GCP_PROJECT_ID}"
+  region: "${GCP_REGION}"
+
+gcs:
+  bucket_name: "${GCS_BUCKET_NAME}"
+  prefixes:
+    raw: "bronze/sensor_logs/"
+    labeled: "silver/labeled/"
+    archive: "archive/"
+    review_queue: "review_queue/"
+  file_format: "parquet"
+
+bigquery:
+  dataset: "ml_annotation_metrics"
+  tables:
+    annotation_metrics: "annotation_metrics"
+    sla_log: "annotation_sla_log"
+    regression_analysis: "model_regression_analysis"
+  write_disposition: "WRITE_APPEND"
+  location: "US"
+
+annotation:
+  model_name: "facebook/bart-large-mnli"
+  device: "cpu"                           # "cuda" if GPU available
+  confidence_threshold: 0.75             # below → human review queue
+  batch_size: 64
+  candidate_labels:
+    - "object_detected"
+    - "pedestrian"
+    - "vehicle"
+    - "cyclist"
+    - "road_marking"
+    - "traffic_sign"
+    - "unclear"
+  max_sequence_length: 512
+
+sla:
+  freshness_hours: 6                      # max time between successful runs
+  min_coverage: 0.95                      # min fraction of records annotated
+  min_mean_confidence: 0.75
+  max_human_review_rate: 0.20
+
+pipeline:
+  run_name: "ml_annotation_pipeline"
+  log_level: "INFO"
+  retry_attempts: 3
+  retry_delay_seconds: 30
+
+monitoring:
+  alert_email: "${ALERT_EMAIL}"
+  cloud_monitoring_enabled: true
+  metric_prefix: "custom.googleapis.com/ml_annotation"
